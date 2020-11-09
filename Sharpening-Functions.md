@@ -1,6 +1,32 @@
-# Sharpening functions
-Sharpening functions apply pan-sharpening algorithms to combine the spectral detail of one image (such as a multiband Landsat image) with the spatial detail of another image (such as a panchromatic Landsat band).
+Sharpening functions apply pan-sharpening algorithms to combine the spectral detail of one image (such as a multiband Landsat image) with the spatial detail of another image (such as a panchromatic Landsat band). Pan-sharpening algorithms differ in how exactly they combine spatial and spectral detail, and as a result their accuracy varies as well. If accuracy is crucial, users should consult published literature in order to choose the best algorithm for their application.
 
+## Table of contents
+* [Example](#Example)
+* [PCA](#PCA)
+* [Gram-Schmidt](#Gram-Schmidt)
+* [Brovey](#Brovey)
+* [IHS](#IHS)
+* [HPFA](#HPFA)
+* [Simple mean](#Simple-mean)
+
+***
+## Example
+Pan-sharpening functions all have the same required arguments and work in essentially the same way. This example demonstrates PCA sharpening, but can easily be adapted to a different algorithm.
+```
+// Load the sharpening functions
+var sharpening = require('users/aazuspan/geeSharpening:sharpening');
+
+// Select an example Landsat 8 TOA image
+var img = ee.Image("LANDSAT/LC08/C01/T1_TOA/LC08_047027_20160819");
+
+// Select the low-resolution bands to sharpen. In this case, the visible spectrum of Landsat.
+var vis = img.select(["B4", "B3", "B2"]);
+// Select the high-resolution panchromatic band to extract spatial detail from.
+var pan = img.select(["B8"]);
+
+// Apply the PCA sharpening algorithm to generate a sharpened image.
+var sharpenedImg = sharpening.PCA.sharpen(vis, pan);
+```
 ***
 ## PCA
 ### sharpening.PCA.sharpen(input, pan, _substitutePC_)
