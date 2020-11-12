@@ -3,6 +3,7 @@ Image quality algorithms can be used to measure the distortion caused by image e
 ## Table of contents
 * [Example](#Example)
 * [Q](#Q)
+* [ERGAS](#ERGAS)
 * [RASE](#RASE)
 * [PSNR](#PSNR)
 * [MSE](#MSE)
@@ -26,6 +27,23 @@ var sharpenedQ = quality.Q.calculate(originalImg, sharpenedImg);
 ## Q
 ### quality.Q.calculate(referenceImage, assessmentImage, _perBand_)
 The universal image quality index, Q, measures distortion between a reference image and a modified version of that image as the product of changes in correlation, luminance, and contrast. Values range from -1 to 1, with 1 representing the lowest possible distortion (identical images). See Wang & Bovik, "A Universal Image Quality Index", 2002 for a detailed explanation.
+
+#### Arguments
+- referenceImage (ee.Image):  
+  - An original image.
+- assessmentImage (ee.Image):
+  - A modified version of the original image.
+- _perBand (boolean, default: false)_:
+  - If true, a list of Q values will be returned for each band in the order of the image bands. If false, a single mean error value of all bands will be returned.
+
+#### Returns (ee.Number or ee.List)
+- The error value(s) for the two images, representing either the mean of all band error values or a list of individual band error values, depending on the perBand argument.
+
+***
+
+## ERGAS
+### quality.ERGAS.calculate(referenceImage, assessmentImage, _perBand_)
+Dimensionless Global Relative Error of Synthesis (ERGAS) measures spectral distortion relative to the sharpening ratio. This compensates for the fact that larger increases in spatial resolution will typically result in greater spectral distortion. Values near to zero indicate low distortion. See Vaiopoulos 2011.
 
 #### Arguments
 - referenceImage (ee.Image):  
