@@ -24,14 +24,15 @@ var vis = img.select(["B4", "B3", "B2"]);
 // Select the high-resolution panchromatic band to extract spatial detail from.
 var pan = img.select(["B8"]);
 
-// Apply the PCA sharpening algorithm to generate a sharpened image.
-var sharpenedImg = sharpening.PCA.sharpen(vis, pan);
+// Apply the Gram-Schmidt sharpening algorithm to generate a sharpened image.
+var sharpenedImg = sharpening.GS.sharpen(vis, pan);
 ```
 ***
 ## PCA
 ### sharpening.PCA.sharpen(input, pan, _substitutePC_)
-Principal component analysis (PCA) uses eigen-decomposition to convert correlated image bands into uncorrelated principal components (PCs). The high-resolution panchromatic band is swapped for one of the PCs (usually PC1), and the transformation is inverted to turn the components into a high-resolution, multiband image.  
+Principal component analysis (PCA) uses eigen-decomposition to convert correlated image bands into uncorrelated principal components (PCs). The high-resolution panchromatic band is swapped for one of the PCs (usually PC1), and the transformation is inverted to turn the components into a high-resolution, multiband image.
 
+If the sharpened image appears to be inverted, invert the pan band by multiplying it by -1. This issue is related to the band order of the input image, and is under investigation. 
 
 #### Arguments
 - input (ee.Image):  
