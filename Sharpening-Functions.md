@@ -29,7 +29,7 @@ var sharpenedImg = sharpening.GS.sharpen(vis, pan);
 ```
 ***
 ## PCA
-### sharpening.PCA.sharpen(input, pan, _substitutePC_)
+### sharpening.PCA.sharpen(input, pan, _substitutePC_, _geometry_, _scale_, _maxPixels_)
 Principal component analysis (PCA) uses eigen-decomposition to convert correlated image bands into uncorrelated principal components (PCs). The high-resolution panchromatic band is swapped for one of the PCs (usually PC1), and the transformation is inverted to turn the components into a high-resolution, multiband image.
 
 If the sharpened image appears to be inverted, invert the pan band by multiplying it by -1. This issue is related to the band order of the input image, and is under investigation. 
@@ -52,7 +52,7 @@ If the sharpened image appears to be inverted, invert the pan band by multiplyin
 
 ***
 ## Gram-Schmidt
-### sharpening.GS.sharpen(input, pan)
+### sharpening.GS.sharpen(input, pan, _geometry_, _scale_, _maxPixels_)
 Gram-Schmidt (GS) sharpening uses the Gram-Schmidt orthonormalization process to create linearly independent image bands. The high-resolution pan band is swapped for the first GS-transformed band, and the process is reversed to turn the components into a high-resolution multiband image.
 
 #### Arguments
