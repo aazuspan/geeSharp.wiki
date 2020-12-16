@@ -14,7 +14,7 @@ Image quality algorithms can be used to measure the distortion caused by image e
 ***
 ## Example
 Quality assessment functions all have the same required arguments and work in essentially the same way. This example demonstrates Q assessment, but can easily be adapted to a different algorithm.
-```
+```javascript
 // Load the quality assessment functions
 var quality = require('users/aazuspan/geeSharpening:quality')
 
