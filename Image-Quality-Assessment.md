@@ -3,6 +3,9 @@ Image quality algorithms can be used to measure the distortion caused by image e
 ## Table of contents
 * [Example](#Example)
 * [Q](#Q)
+* [CC](#CC)
+* [CML](#CML)
+* [CMC](#CMC)
 * [ERGAS](#ERGAS)
 * [RASE](#RASE)
 * [MSE](#MSE)
@@ -43,6 +46,68 @@ The universal image quality index, Q, measures distortion between a reference im
 #### Returns (ee.Dictionary)
 - The band-wise error value(s) for the two images.
 
+***
+
+## CC
+### quality.CC.calculate(referenceImage, assessmentImage, _geometry_, _scale_, _maxPixels_)
+Pearson's Correlation Coefficient, CC, measures correlation between a reference image and a modified version of that image. A value of 1 represents perfect correlation (identical images). See Wang & Bovik, "A Universal Image Quality Index", 2002 for a detailed explanation.
+
+#### Arguments
+- referenceImage (ee.Image):  
+  - An original image.
+- assessmentImage (ee.Image):
+  - A modified version of the original image.
+- _geometry (ee.Geometry, default: null)_
+  - The region to calculate image statistics for. Quality will only be accurate within this region.
+- _scale (number, default: null)_
+  - The scale, in projection units, to calculate image statistics at.
+- _maxPixels (number, default: 1000000000000)_
+  - The maximum number of pixels to sample when calculating image statistics.
+
+#### Returns (ee.Dictionary)
+- The band-wise error value(s) for the two images.
+
+***
+
+## CML
+### quality.CML.calculate(referenceImage, assessmentImage, _geometry_, _scale_, _maxPixels_)
+Change in Mean Luminance, CML, measures the change in luminance between a reference image and a modified version of that image. A value of 1 represents no change (identical images). See Wang & Bovik, "A Universal Image Quality Index", 2002 for a detailed explanation.
+
+#### Arguments
+- referenceImage (ee.Image):  
+  - An original image.
+- assessmentImage (ee.Image):
+  - A modified version of the original image.
+- _geometry (ee.Geometry, default: null)_
+  - The region to calculate image statistics for. Quality will only be accurate within this region.
+- _scale (number, default: null)_
+  - The scale, in projection units, to calculate image statistics at.
+- _maxPixels (number, default: 1000000000000)_
+  - The maximum number of pixels to sample when calculating image statistics.
+
+#### Returns (ee.Dictionary)
+- The band-wise error value(s) for the two images.
+
+***
+
+## CMC
+### quality.CMC.calculate(referenceImage, assessmentImage, _geometry_, _scale_, _maxPixels_)
+Change in Mean Contrast, CMC, measures change in contrast a reference image and a modified version of that image. A value of 1 represents no change (identical images). See Wang & Bovik, "A Universal Image Quality Index", 2002 for a detailed explanation.
+
+#### Arguments
+- referenceImage (ee.Image):  
+  - An original image.
+- assessmentImage (ee.Image):
+  - A modified version of the original image.
+- _geometry (ee.Geometry, default: null)_
+  - The region to calculate image statistics for. Quality will only be accurate within this region.
+- _scale (number, default: null)_
+  - The scale, in projection units, to calculate image statistics at.
+- _maxPixels (number, default: 1000000000000)_
+  - The maximum number of pixels to sample when calculating image statistics.
+
+#### Returns (ee.Dictionary)
+- The band-wise error value(s) for the two images.
 ***
 
 ## ERGAS
