@@ -12,7 +12,7 @@ Sharpening functions apply pan-sharpening algorithms to combine the spectral det
 
 ***
 ## Example
-Pan-sharpening functions all have the same required arguments and work in essentially the same way. This example demonstrates PCA sharpening, but can easily be adapted to a different algorithm.
+Pan-sharpening functions all have the same required arguments and work in essentially the same way. This example demonstrates SFIM sharpening, but can easily be adapted to a different algorithm.
 ```javascript
 // Load the sharpening functions
 var sharpening = require('users/aazuspan/geeSharp:sharpening.js');
