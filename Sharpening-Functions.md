@@ -2,8 +2,9 @@ Sharpening functions apply pan-sharpening algorithms to combine the spectral det
 
 ## Table of contents
 * [Example](#Example)
-* [PCA](#PCA)
+* [SFIM](#SFIM)
 * [Gram-Schmidt](#Gram-Schmidt)
+* [PCA](#PCA)
 * [Brovey](#Brovey)
 * [IHS](#IHS)
 * [HPFA](#HPFA)
@@ -24,15 +25,16 @@ var vis = img.select(["B4", "B3", "B2"]);
 // Select the high-resolution panchromatic band to extract spatial detail from.
 var pan = img.select(["B8"]);
 
-// Apply the Gram-Schmidt sharpening algorithm to generate a sharpened image.
-var sharpenedImg = sharpening.GS.sharpen(vis, pan);
+// Apply the Smoothing Filter-based Intensity Modulation sharpening algorithm to generate a sharpened image.
+var sharpenedImg = sharpening.SFIM.sharpen(vis, pan);
 ```
-***
-## PCA
-### sharpening.PCA.sharpen(input, pan, _substitutePC_, _geometry_, _scale_, _maxPixels_)
-Principal component analysis (PCA) uses eigen-decomposition to convert correlated image bands into uncorrelated principal components (PCs). The high-resolution panchromatic band is swapped for one of the PCs (usually PC1), and the transformation is inverted to turn the components into a high-resolution, multiband image.
 
-If the sharpened image appears to be inverted, invert the pan band by multiplying it by -1. This issue is related to the band order of the input image, and is under investigation. 
+***
+## SFIM
+### sharpening.SFIM.sharpen(input, pan)
+Smoothing Filter-based Intensity Modulation (SFIM) is a simple, effective pan-sharpening algorithm that directly injects spatial detail from a high resolution panchromatic band into lower resolution multispectral bands. A low-pass-filtered copy of the panchromatic band is then used to minimize spectral distortion resulting from the fusion. 
+
+SFIM is simpler and faster than the more complex algorithms (GS and PCA) and generally produces better results than other simple algorithms (Brovey, IHS, HPFA and simpleMean), so it is the recommended algorithm to use in geeSharp (although experimentation is encouraged).
 
 #### Arguments
 - input (ee.Image):  
@@ -60,6 +62,30 @@ Gram-Schmidt (GS) sharpening uses the Gram-Schmidt orthonormalization process to
   - An image to sharpen, usually multiband. The pan band should not be included in the input image.
 - pan (ee.Image):
   - A single-band panchromatic image from which to extract spatial detail.
+- _geometry (ee.Geometry, default: null)_
+  - The region to calculate image statistics for. Sharpening will only be accurate within this region.
+- _scale (number, default: null)_
+  - The scale, in projection units, to calculate image statistics at.
+- _maxPixels (number, default: 1000000000000)_
+  - The maximum number of pixels to sample when calculating image statistics.
+#### Returns (ee.Image)
+- A pan-sharpened image.
+
+
+***
+## PCA
+### sharpening.PCA.sharpen(input, pan, _substitutePC_, _geometry_, _scale_, _maxPixels_)
+Principal component analysis (PCA) uses eigen-decomposition to convert correlated image bands into uncorrelated principal components (PCs). The high-resolution panchromatic band is swapped for one of the PCs (usually PC1), and the transformation is inverted to turn the components into a high-resolution, multiband image.
+
+PCA does not work on all scenes and may produce inconsistent results.
+
+#### Arguments
+- input (ee.Image):  
+  - An image to sharpen, usually multiband. The pan band should not be included in the input image.
+- pan (ee.Image):
+  - A single-band panchromatic image from which to extract spatial detail.
+- _substitutePC (number, default: 1)_
+  - The principal component which will be swapped with the pan band. Use 1 unless there is a good reason not to. 
 - _geometry (ee.Geometry, default: null)_
   - The region to calculate image statistics for. Sharpening will only be accurate within this region.
 - _scale (number, default: null)_
