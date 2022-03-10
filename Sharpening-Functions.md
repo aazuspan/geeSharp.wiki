@@ -41,14 +41,6 @@ SFIM is simpler and faster than the more complex algorithms (GS and PCA) and gen
   - An image to sharpen, usually multiband. The pan band should not be included in the input image.
 - pan (ee.Image):
   - A single-band panchromatic image from which to extract spatial detail.
-- _substitutePC (number, default: 1)_
-  - The principal component which will be swapped with the pan band. Use 1 unless there is a good reason not to. 
-- _geometry (ee.Geometry, default: null)_
-  - The region to calculate image statistics for. Sharpening will only be accurate within this region.
-- _scale (number, default: null)_
-  - The scale, in projection units, to calculate image statistics at.
-- _maxPixels (number, default: 1000000000000)_
-  - The maximum number of pixels to sample when calculating image statistics.
 #### Returns (ee.Image)
 - A pan-sharpened image.
 
